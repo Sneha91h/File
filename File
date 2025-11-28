@@ -1,0 +1,52 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    FILE *fp;
+    int a = 10, b = 20, sum;
+    char str[] = "HelloWorld";
+    char readStr[50];
+
+    
+    fp = fopen("data.txt", "w");
+    if (fp == NULL) {
+        printf("File creation failed!\n");
+        return 1;
+    }
+
+    sum = a + b;
+
+    fprintf(fp, "First number  = %d\n", a);
+    fprintf(fp, "Second number = %d\n", b);
+    fprintf(fp, "Addition      = %d\n", sum);
+    fprintf(fp, "String        = %s\n", str);
+
+    fclose(fp);
+
+    
+    fp = fopen("data.txt", "r");
+    if (fp == NULL) {
+        printf("File open failed!\n");
+        return 1;
+    }
+
+  
+    fgets(readStr, sizeof(readStr), fp);
+    fgets(readStr, sizeof(readStr), fp);
+    fgets(readStr, sizeof(readStr), fp);
+
+  
+    fgets(readStr, sizeof(readStr), fp);
+
+    fclose(fp);
+
+    char actualStr[50];
+    scanf(readStr, "String = %s", actualStr);
+
+    int len = strlen(actualStr);
+
+    printf("String read from file: %s\n", actualStr);
+    printf("Length of string = %d\n", len);
+
+    return 0;
+}
